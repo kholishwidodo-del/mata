@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indera Penglihat (Mata) - IPA Kelas IX Kurikulum Merdeka</title>
+    
+    <!-- Tailwind CSS untuk tata letak & gaya responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk ikon-ikon edukatif -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts untuk tipografi modern ramah anak -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at top left, #f0fdf4 0%, #ecfeff 100%);
+        }
+        h1, h2, h3, h4, .font-kids {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .neon-border-teal {
+            box-shadow: 0 0 15px rgba(20, 184, 166, 0.4);
+        }
+        .neon-border-blue {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+        }
+        .neon-border-amber {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+        }
+        .glass-premium {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 3px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        .tab-btn-active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white !important;
+            transform: scale(1.03);
+            box-shadow: 0 8px 16px -4px rgba(59, 130, 246, 0.6);
+        }
+        @keyframes laser-flow {
+            0% { stroke-dashoffset: 100; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .laser-beam {
+            stroke-dasharray: 8 4;
+            animation: laser-flow 2s linear infinite;
+        }
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .floating-candle {
+            animation: bounce-slow 2.5s ease-in-out infinite;
+        }
+        .anatomy-highlight {
+            transition: all 0.3s ease;
+        }
+        .anatomy-highlight:hover {
+            filter: brightness(1.2) drop-shadow(0 0 6px rgba(59, 130, 246, 0.8));
+            cursor: pointer;
+        }
+        .active-organ-path {
+            filter: brightness(1.3) drop-shadow(0 0 10px rgba(239, 68, 68, 1)) !important;
+            stroke: #ef4444 !important;
+            stroke-width: 3px !important;
+        }
+        
+        @keyframes pulse-loading {
+            0%, 100% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.4); border-color: #3b82f6; }
+            50% { box-shadow: 0 0 25px rgba(59, 130, 246, 0.8); border-color: #60a5fa; }
+        }
+        .pulse-loading-active {
+            animation: pulse-loading 1.2s infinite;
+        }
+        
+        svg, svg * {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col">
+
+    <!-- ====== HEADER UTAMA ====== -->
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-800 to-teal-700 text-white shadow-xl border-b-4 border-yellow-400">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-white p-3 rounded-full text-blue-800 shadow-lg animate-bounce">
+                    <i class="fa-solid fa-eye text-3xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-2xl md:text-3xl tracking-wide drop-shadow-md">INDERA PENGLIHAT (MATA)</h1>
+                    <p class="text-xs md:text-sm text-teal-50 font-bold">Mata Pelajaran IPA SMP/MTs Kelas IX • Kurikulum Merdeka (Edisi Revisi Terbaru)</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3 flex-wrap justify-center">
+                <button id="btn-sound-info" onpointerdown="toggleGlobalMute()" class="bg-yellow-400 hover:bg-yellow-300 text-slate-900 px-4 py-2 rounded-xl font-black transition-all transform hover:scale-105 shadow-md flex items-center gap-2 border-2 border-slate-950">
+                    <i id="global-mute-icon" class="fa-solid fa-volume-high text-xl text-blue-900"></i>
+                    <span id="global-mute-text">Suara Guru: ON</span>
+                </button>
+                <div class="bg-slate-950 text-yellow-300 font-bold px-3 py-2 rounded-xl text-xs tracking-wider normal-case border border-slate-700 shadow-md">
+                    🔊 Disusun oleh: Mohamad Kholish Widodo, S.Pd., M.Pd.
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ====== AREA KONTEN UTAMA ====== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Navigasi Menu Samping -->
+        <nav class="lg:col-span-3 flex flex-row lg:flex-col gap-2.5 overflow-x-auto lg:overflow-x-visible pb-3 lg:pb-0 scrollbar-none">
+            <button onpointerdown="switchTab('materi')" id="tab-materi" class="tab-button tab-btn-active flex-1 lg:flex-initial text-left px-5 py-4 rounded-2xl font-black flex items-center justify-center lg:justify-start gap-3.5 transition-all duration-300 whitespace-nowrap border-2 border-blue-100">
+                <i class="fa-solid fa-clapperboard text-lg"></i> <span>1. Sinar Optik</span>
+            </button>
+            <button onpointerdown="switchTab('anatomi')" id="tab-anatomi" class="tab-button bg-white hover:bg-emerald-50 text-slate-700 border-2 border-slate-200 flex-1 lg:flex-initial text-left px-5 py-4 rounded-2xl font-black flex items-center justify-center lg:justify-start gap-3.5 transition-all duration-300 whitespace-nowrap">
+                <i class="fa-solid fa-circle-nodes text-lg"></i> <span>2. Lab Anatomi Lengkap</span>
+            </button>
+            <button onpointerdown="switchTab('simulasi')" id="tab-simulasi" class="tab-button bg-white hover:bg-emerald-50 text-slate-700 border-2 border-slate-200 flex-1 lg:flex-initial text-left px-5 py-4 rounded-2xl font-black flex items-center justify-center lg:justify-start gap-3.5 transition-all duration-300 whitespace-nowrap">
+                <i class="fa-solid fa-wand-magic-sparkles text-lg"></i> <span>3. Daya Akomodasi</span>
+            </button>
+            <button onpointerdown="switchTab('kuis')" id="tab-kuis" class="tab-button bg-white hover:bg-emerald-50 text-slate-700 border-2 border-slate-200 flex-1 lg:flex-initial text-left px-5 py-4 rounded-2xl font-black flex items-center justify-center lg:justify-start gap-3.5 transition-all duration-300 whitespace-nowrap">
+                <i class="fa-solid fa-gamepad text-lg"></i> <span>4. Kuis Pintar</span>
+            </button>
+        </nav>
+
+        <section class="lg:col-span-9 flex flex-col gap-6">
+            
+            <!-- ====== TAB 1: VIDEO & PENGENALAN MATERI ====== -->
+            <div id="content-materi" class="content-section flex flex-col gap-6">
+                <div class="glass-premium rounded-3xl p-5 md:p-6 border-t-8 border-teal-500 neon-border-teal">
+                    <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                        <span class="bg-teal-700 text-white text-xs font-black px-3.5 py-1.5 rounded-full flex items-center gap-2 tracking-wide uppercase">
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-300 animate-ping"></span> PROYEKSI SINAR OPTIK MATA
+                        </span>
+                        <div class="text-xs text-slate-600 font-bold bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 flex items-center gap-1.5">
+                            <span id="speech-api-badge" class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                            <span id="speech-mode-text">Sistem Audio Instan Aktif</span>
+                        </div>
+                    </div>
+
+                    <!-- Area Proyeksi Optik - Penyatuan Lilin, Cahaya, dan Bola Mata dalam Satu Canvas SVG Terintegrasi -->
+                    <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-950 border-4 border-slate-800 shadow-inner flex flex-col items-center justify-center text-white">
+                        <div id="video-visualizer" class="absolute inset-0 flex flex-col items-center justify-center p-4">
+                            
+                            <!-- Master SVG dengan viewBox tetap agar 100% sejajar dan responsif di semua ukuran layar -->
+                            <svg viewBox="0 0 600 250" class="w-full h-full select-none">
+                                <defs>
+                                    <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#fef08a" stop-opacity="1"/>
+                                        <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.5"/>
+                                        <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <linearGradient id="rayGradTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#fbbf24"/>
+                                        <stop offset="100%" stop-color="#f59e0b"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Grid latar belakang ilmiah/sains -->
+                                <g opacity="0.05">
+                                    <path d="M 0,25 L 600,25 M 0,50 L 600,50 M 0,75 L 600,75 M 0,100 L 600,100 M 0,125 L 600,125 M 0,150 L 600,150 M 0,175 L 600,175 M 0,200 L 600,200 M 0,225 L 600,225" stroke="#94a3b8" stroke-width="1"/>
+                                    <path d="M 50,0 L 50,250 M 100,0 L 100,250 M 150,0 L 150,250 M 200,0 L 200,250 M 250,0 L 250,250 M 300,0 L 300,250 M 350,0 L 350,250 M 400,0 L 400,250 M 450,0 L 450,250 M 500,0 L 500,250 M 550,0 L 550,250" stroke="#94a3b8" stroke-width="1"/>
+                                </g>
+
+                                <!-- Lilin (Benda Nyata di sebelah kiri) -->
+                                <g id="v-object-group" class="floating-candle">
+                                    <circle cx="80" cy="90" r="30" fill="url(#flameGlow)" />
+                                    <rect x="70" y="115" width="20" height="55" rx="5" fill="#f59e0b" stroke="#d97706" stroke-width="2" />
+                                    <rect x="73" y="130" width="14" height="40" rx="2" fill="#dc2626" />
+                                    <line x1="80" y1="115" x2="80" y2="105" stroke="#475569" stroke-width="2.5" stroke-linecap="round" />
+                                    <path d="M 80,105 C 74,95 78,80 80,80 C 82,80 86,95 80,105 Z" fill="#ef4444" />
+                                    <path d="M 80,103 C 76,96 79,86 80,86 C 81,86 84,96 80,103 Z" fill="#fbbf24" />
+                                    <rect x="50" y="180" width="60" height="18" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+                                    <text x="80" y="192" font-size="9" font-weight="black" fill="#fbbf24" text-anchor="middle">BENDA</text>
+                                </g>
+
+                                <!-- Berkas Sinar Optik yang Mengalir Sesuai Fisika Lensa Cembung -->
+                                <path id="ray-top" d="M 80,85 L 432,105" fill="none" stroke="#fbbf24" stroke-width="3" class="laser-beam opacity-80" stroke-linecap="round" />
+                                <path id="ray-mid" d="M 80,125 L 432,125" fill="none" stroke="#10b981" stroke-width="2" class="opacity-60" stroke-linecap="round" />
+                                <path id="ray-bottom" d="M 80,170 L 432,145" fill="none" stroke="#fbbf24" stroke-width="3" class="laser-beam opacity-80" stroke-linecap="round" />
+
+                                <!-- Partikel Foton Menuju Mata -->
+                                <circle r="4.5" fill="#fef08a" id="photon-top">
+                                    <animateMotion dur="2.5s" repeatCount="indefinite" path="M 80,85 L 432,105" />
+                                </circle>
+                                <circle r="3.5" fill="#34d399" id="photon-mid">
+                                    <animateMotion dur="2s" repeatCount="indefinite" path="M 80,125 L 432,125" />
+                                </circle>
+                                <circle r="4.5" fill="#fef08a" id="photon-bottom">
+                                    <animateMotion dur="2.5s" repeatCount="indefinite" path="M 80,170 L 432,145" />
+                                </circle>
+
+                                <!-- Bola Mata (Di sebelah kanan) -->
+                                <g id="v-eye-group" transform="translate(0,0)">
+                                    <circle cx="480" cy="125" r="55" fill="#090d16" stroke="#475569" stroke-width="4" />
+                                    <path d="M 533,115 C 550,110 565,115 575,120 C 575,130 550,140 533,135" fill="#fdba74" stroke="#ea580c" stroke-width="1.5" />
+                                    <path d="M 432,90 C 410,105 410,145 432,160" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+                                    <path id="v-iris-top" d="M 436,90 L 436,108" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
+                                    <path id="v-iris-bottom" d="M 436,160 L 436,142" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
+                                    <ellipse id="v-lens" cx="452" cy="125" rx="8" ry="22" fill="#e0f2fe" fill-opacity="0.8" stroke="#38bdf8" stroke-width="2" class="transition-all duration-500" />
+                                    <path d="M 525,90 A 48,48 0 0,1 525,160" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+                                    
+                                    <!-- Bayangan Terbalik pada Retina (Inverted Candle) -->
+                                    <g id="v-shadow" class="transition-all duration-700" opacity="0" style="transform-origin: 525px 125px; transform: scaleY(-1);">
+                                        <rect x="522" y="125" width="6" height="18" rx="1.5" fill="#f59e0b" />
+                                        <rect x="523" y="128" width="4" height="14" rx="1" fill="#dc2626" />
+                                        <path d="M 525,125 C 523,121 525,115 525,115 C 525,115 527,121 525,125 Z" fill="#fbbf24" />
+                                        <text x="515" y="112" font-size="7" font-weight="extrabold" fill="#fbbf24" text-anchor="middle" transform="scale(1, -1) translate(0, -235)">BAYANGAN</text>
+                                    </g>
+                                </g>
+                            </svg>
+
+                            <!-- Layar Teks Narasi / Subtitle + Wave Visualizer -->
+                            <div class="mt-4 w-full bg-slate-950/95 rounded-2xl p-4 border-2 border-teal-500/50 text-center min-h-[5.5rem] flex flex-col items-center justify-center shadow-lg relative">
+                                <p id="narration-text" class="text-sm md:text-base text-yellow-300 font-black leading-relaxed">Selamat datang! Yuk, klik tombol "PUTAR PEMBELAJARAN" di bawah untuk mendengarkan pemaparan materi dari Guru IPA.</p>
+                                
+                                <!-- Gelombang Suara (Voice Wave Visualizer) -->
+                                <div id="voice-wave-container" class="hidden flex items-end justify-center gap-1 h-6 mt-2">
+                                    <span class="wave-bar w-1 bg-teal-400 rounded-full h-3 animate-[pulse_1s_infinite]" style="animation-delay: 0.1s"></span>
+                                    <span class="wave-bar w-1 bg-teal-300 rounded-full h-5 animate-[pulse:0.8s_infinite]" style="animation-delay: 0.3s"></span>
+                                    <span class="wave-bar w-1 bg-yellow-300 rounded-full h-2 animate-[pulse_1.2s_infinite]" style="animation-delay: 0.5s"></span>
+                                    <span class="wave-bar w-1 bg-teal-400 rounded-full h-6 animate-[pulse:0.7s_infinite]" style="animation-delay: 0.2s"></span>
+                                    <span class="wave-bar w-1 bg-teal-300 rounded-full h-4 animate-[pulse_0.9s_infinite]" style="animation-delay: 0.4s"></span>
+                                    <span class="wave-bar w-1 bg-yellow-300 rounded-full h-3 animate-[pulse_1.1s_infinite]" style="animation-delay: 0.6s"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Layar Sambutan Interaktif -->
+                        <div id="play-overlay" class="absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center gap-4 z-40 p-4 text-center">
+                            <button onpointerdown="startInteractiveLecture()" class="w-24 h-24 bg-gradient-to-tr from-blue-700 to-teal-500 text-white rounded-full flex items-center justify-center text-4xl shadow-2xl transition duration-300 transform hover:scale-110 border-4 border-yellow-300 animate-pulse">
+                                <i class="fa-solid fa-play ml-2"></i>
+                            </button>
+                            <h3 class="text-xl font-extrabold text-teal-300 font-kids">MULAI MATERI DENGAN AUDIO INTERAKTIF</h3>
+                            <p class="text-xs text-slate-400 max-w-md">Nikmati suara alami berbahasa Indonesia asli dari Guru IPA.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Navigasi Lompat Topik -->
+                    <div class="mt-4 flex flex-wrap gap-3 items-center justify-between">
+                        <div class="flex gap-2.5">
+                            <button id="btn-play-pause" onpointerdown="toggleLecture()" class="bg-gradient-to-r from-blue-800 to-blue-700 hover:from-blue-700 hover:to-blue-600 text-white px-6 py-3.5 rounded-2xl font-black flex items-center gap-2.5 shadow-lg transition-all transform active:scale-95">
+                                <i class="fa-solid fa-play text-lg" id="play-pause-icon"></i> <span id="play-pause-text">Putar Pembelajaran</span>
+                            </button>
+                            <button onpointerdown="resetLecture()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-5 py-3.5 rounded-2xl font-black flex items-center gap-2 transition active:scale-95">
+                                <i class="fa-solid fa-rotate-right text-lg"></i> Ulangi
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center gap-2 bg-slate-100 rounded-2xl p-2 border border-slate-200 flex-wrap justify-center">
+                            <span class="text-xs font-black text-slate-600 px-2 tracking-wide">LOMPAT KE:</span>
+                            <button onpointerdown="jumpToTopic(0)" class="topic-indicator bg-blue-700 text-white px-3 py-1.5 rounded-xl text-xs font-black transition">1. Stimulus</button>
+                            <button onpointerdown="jumpToTopic(1)" class="topic-indicator bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl text-xs font-black transition">2. Kornea & Pupil</button>
+                            <button onpointerdown="jumpToTopic(2)" class="topic-indicator bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl text-xs font-black transition">3. Lensa</button>
+                            <button onpointerdown="jumpToTopic(3)" class="topic-indicator bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl text-xs font-black transition">4. Retina & Saraf</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian Penjelas Teori Tambahan -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-premium rounded-3xl p-5 border-l-8 border-amber-500 bg-amber-50/70 neon-border-amber">
+                        <h3 class="font-extrabold text-amber-900 text-lg mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-eye text-xl text-amber-600"></i> Pupil Mengatur Intensitas Sinar
+                        </h3>
+                        <p class="text-sm text-slate-700 leading-relaxed font-semibold">
+                            Pupil mata kita membesar atau mengecil secara otomatis! Pada ruangan <strong>gelap</strong>, pupil melebar agar menangkap cahaya sebanyak mungkin. Pada ruangan <strong>terang</strong>, pupil mengecil untuk membatasi cahaya yang masuk dan melindungi sel retina yang sensitif dari kerusakan.
+                        </p>
+                    </div>
+
+                    <div class="glass-premium rounded-3xl p-5 border-l-8 border-blue-500 bg-blue-50/70 neon-border-blue">
+                        <h3 class="font-extrabold text-blue-900 text-lg mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-spin text-xl text-blue-600"></i> Alur Masuknya Cahaya Ke Otak
+                        </h3>
+                        <div class="text-xs space-y-2 text-slate-800 font-extrabold">
+                            <div class="flex items-center gap-2"><span class="w-6 h-6 bg-blue-700 text-white rounded-full flex items-center justify-center text-xs">1</span> Cahaya terpantul dari benda masuk melalui kornea.</div>
+                            <div class="flex items-center gap-2"><span class="w-6 h-6 bg-blue-700 text-white rounded-full flex items-center justify-center text-xs">2</span> Cahaya diatur jumlahnya oleh iris & pupil.</div>
+                            <div class="flex items-center gap-2"><span class="w-6 h-6 bg-blue-700 text-white rounded-full flex items-center justify-center text-xs">3</span> Difokuskan dengan sempurna oleh lensa mata.</div>
+                            <div class="flex items-center gap-2"><span class="w-6 h-6 bg-blue-700 text-white rounded-full flex items-center justify-center text-xs">4</span> Bayangan jatuh terbalik di retina dan dikirim ke saraf optik.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== TAB 2: ANATOMI MATA INTERAKTIF ====== -->
+            <div id="content-anatomi" class="content-section hidden flex flex-col gap-6">
+                <div class="glass-premium rounded-3xl p-5 md:p-6 border-t-8 border-blue-800 neon-border-blue">
+                    <div class="mb-4">
+                        <span class="bg-blue-800 text-white text-xs font-black px-3.5 py-1.5 rounded-full tracking-wider uppercase">LAB ANATOMI INTERAKTIF</span>
+                        <h2 class="text-2xl font-black mt-2.5 text-slate-900">Eksplorasi Struktur Organ Mata</h2>
+                        <p class="text-sm text-slate-600 font-bold mt-1">Gunakan panel interaktif di bawah ini untuk melihat anatomi mata. Klik pada gambar atau label nama organ di bawah ini untuk langsung mendengarkan penjelasan fungsi biologisnya!</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <!-- Area Gambar Interaktif SVG (Sarat touch target luas) -->
+                        <div class="lg:col-span-8 bg-white rounded-2xl p-4 relative flex items-center justify-center border-4 border-slate-200 shadow-xl min-h-[420px] overflow-auto">
+                            <svg viewBox="0 0 750 500" class="w-full h-auto min-w-[650px] select-none">
+                                <defs>
+                                    <radialGradient id="vitreousGrad" cx="45%" cy="50%" r="55%">
+                                        <stop offset="0%" stop-color="#ffded4"/>
+                                        <stop offset="70%" stop-color="#fca5a5"/>
+                                        <stop offset="100%" stop-color="#f87171"/>
+                                    </radialGradient>
+                                    <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#e0f2fe"/>
+                                        <stop offset="60%" stop-color="#bae6fd"/>
+                                        <stop offset="100%" stop-color="#7dd3fc"/>
+                                    </linearGradient>
+                                    <linearGradient id="scleraGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="85%" stop-color="#f1f5f9"/>
+                                        <stop offset="100%" stop-color="#cbd5e1"/>
+                                    </linearGradient>
+                                    <linearGradient id="opticNerveGrad" x1="0%" y1="30%" x2="100%" y2="50%">
+                                        <stop offset="0%" stop-color="#fed7aa"/>
+                                        <stop offset="100%" stop-color="#fdba74"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Otot Siliaris Merah & Lemak Kuning -->
+                                <path d="M 160,95 C 170,50 280,50 380,65 C 390,50 410,45 420,55" fill="none" stroke="#ef4444" stroke-width="12" stroke-linecap="round"/>
+                                <path d="M 160,405 C 170,450 280,450 380,435 C 390,450 410,455 420,445" fill="none" stroke="#ef4444" stroke-width="12" stroke-linecap="round"/>
+                                <circle cx="260" cy="450" r="16" fill="#fef08a" opacity="0.8"/>
+                                <circle cx="230" cy="445" r="12" fill="#fef08a" opacity="0.8"/>
+
+                                <!-- Saraf Optik (Kanan) -->
+                                <path id="svg-saraf" d="M 445,225 C 530,210 610,240 700,270 C 700,330 600,360 445,305 Z" fill="url(#opticNerveGrad)" stroke="#ea580c" stroke-width="2" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('saraf')" onpointerenter="preloadAnatomy('saraf')"/>
+                                
+                                <!-- Lapisan Sklera (Paling Luar) -->
+                                <path id="svg-sklera" d="M 194.4,177.5 A 145,145 0 1,1 194.4,322.5" fill="none" stroke="url(#scleraGrad)" stroke-width="10" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('sklera')" onpointerenter="preloadAnatomy('sklera')"/>
+
+                                <!-- Lapisan Koroid (Tengah) -->
+                                <path id="svg-koroid" d="M 203.1,182.5 A 135,135 0 1,1 203.1,317.5" fill="none" stroke="#fda4af" stroke-width="10" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('koroid')" onpointerenter="preloadAnatomy('koroid')"/>
+
+                                <!-- Lapisan Retina (Dalam - Diluruskan Tepat ke Bagian Selaput Kuning Belakang) -->
+                                <path id="svg-retina" d="M 211.75,187.5 A 125,125 0 1,1 211.75,312.5" fill="none" stroke="#fef3c7" stroke-width="10" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('retina')" onpointerenter="preloadAnatomy('retina')"/>
+
+                                <!-- Vitreous Humor -->
+                                <path id="svg-vitreous" d="M 216.1,190 A 120,120 0 1,1 216.1,310 Z" fill="url(#vitreousGrad)" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('vitreous')" onpointerenter="preloadAnatomy('vitreous')"/>
+
+                                <!-- Pembuluh Darah -->
+                                <g id="svg-pembuluh" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('pembuluh')" onpointerenter="preloadAnatomy('pembuluh')">
+                                    <path d="M 445,250 Q 400,220 330,210 T 250,160" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M 445,250 Q 410,280 350,320 T 270,360" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M 360,215 Q 330,180 290,190" fill="none" stroke="#ef4444" stroke-width="2"/>
+                                    <path d="M 380,300 Q 360,340 320,350" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                    <path d="M 445,250 L 630,285" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M 446,252 L 630,288" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Kornea -->
+                                <path id="svg-kornea" d="M 190,175 C 120,200 120,300 190,325 C 205,300 205,200 190,175 Z" fill="#e0f2fe" opacity="0.8" stroke="#0ea5e9" stroke-width="3" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('kornea')" onpointerenter="preloadAnatomy('kornea')"/>
+
+                                <!-- Aqueous Humor -->
+                                <path id="svg-aqueous" d="M 190,180 C 135,205 135,295 190,320 C 200,295 200,205 190,180 Z" fill="#f0f9ff" opacity="0.6" stroke="#bae6fd" stroke-width="1" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('aqueous')" onpointerenter="preloadAnatomy('aqueous')"/>
+
+                                <!-- Otot Siliaris -->
+                                <g id="svg-siliaris" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('siliaris')" onpointerenter="preloadAnatomy('siliaris')">
+                                    <path d="M 190,175 C 195,185 215,185 210,195 C 200,195 190,185 190,175 Z" fill="#fda4af" stroke="#f43f5e" stroke-width="1.5"/>
+                                    <path d="M 190,325 C 195,315 215,315 210,305 C 200,305 190,315 190,325 Z" fill="#fda4af" stroke="#f43f5e" stroke-width="1.5"/>
+                                    <line x1="205" y1="195" x2="205" y2="210" stroke="#94a3b8" stroke-width="2"/>
+                                    <line x1="205" y1="305" x2="205" y2="290" stroke="#94a3b8" stroke-width="2"/>
+                                </g>
+
+                                <!-- Iris -->
+                                <g id="svg-iris" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('iris')" onpointerenter="preloadAnatomy('iris')">
+                                    <path d="M 190,175 C 185,185 195,200 205,215 C 195,215 185,185 190,175 Z" fill="#a78bfa" stroke="#7c3aed" stroke-width="2"/>
+                                    <path d="M 190,325 C 185,315 195,300 205,285 C 195,285 185,315 190,325 Z" fill="#a78bfa" stroke="#7c3aed" stroke-width="2"/>
+                                </g>
+
+                                <!-- Lensa -->
+                                <ellipse id="svg-lensa" cx="225" cy="250" rx="18" ry="36" fill="url(#lensGrad)" stroke="#0284c7" stroke-width="2.5" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('lensa')" onpointerenter="preloadAnatomy('lensa')"/>
+                                <ellipse cx="225" cy="250" rx="6" ry="12" fill="#bae6fd" opacity="0.9"/>
+
+                                <!-- Pupil -->
+                                <rect id="svg-pupil" x="195" y="215" width="20" height="70" fill="transparent" pointer-events="all" class="cursor-pointer" onpointerdown="showAnatomyInfo('pupil')" onpointerenter="preloadAnatomy('pupil')"/>
+
+                                <!-- Bintik Buta -->
+                                <path id="svg-bintikbuta" d="M 445,235 C 435,245 435,255 445,265" fill="none" stroke="#ef4444" stroke-width="3" class="anatomy-highlight cursor-pointer" onpointerdown="showAnatomyInfo('bintikbuta')" onpointerenter="preloadAnatomy('bintikbuta')"/>
+
+                                <!-- ====== GRUP LABEL SENTUH SENSITIF (TOUCH TARGET LUAS) ====== -->
+                                <!-- Iris -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('iris')" onpointerenter="preloadAnatomy('iris')">
+                                    <rect x="15" y="65" width="90" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="100" y1="90" x2="205" y2="195" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="205" cy="195" r="3" fill="#475569"/>
+                                    <text x="90" y="94" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="end">Iris</text>
+                                </g>
+
+                                <!-- Pupil -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('pupil')" onpointerenter="preloadAnatomy('pupil')">
+                                    <rect x="15" y="115" width="90" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="100" y1="140" x2="205" y2="250" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="205" cy="250" r="3" fill="#475569"/>
+                                    <text x="90" y="144" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="end">Pupil</text>
+                                </g>
+
+                                <!-- Kornea -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('kornea')" onpointerenter="preloadAnatomy('kornea')">
+                                    <rect x="15" y="185" width="90" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="100" y1="210" x2="150" y2="250" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="150" cy="250" r="3" fill="#475569"/>
+                                    <text x="90" y="214" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="end">Kornea</text>
+                                </g>
+
+                                <!-- Lensa -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('lensa')" onpointerenter="preloadAnatomy('lensa')">
+                                    <rect x="15" y="235" width="90" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="100" y1="260" x2="225" y2="250" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="225" cy="250" r="3" fill="#475569"/>
+                                    <text x="90" y="264" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="end">Lensa</text>
+                                </g>
+
+                                <!-- Aqueous Humor -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('aqueous')" onpointerenter="preloadAnatomy('aqueous')">
+                                    <rect x="10" y="285" width="105" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="100" y1="310" x2="170" y2="250" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="170" cy="250" r="3" fill="#475569"/>
+                                    <text x="90" y="314" font-size="14" font-style="italic" font-weight="bold" fill="#0f172a" text-anchor="end">Aqueous humor</text>
+                                </g>
+
+                                <!-- Otot Siliaris -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('siliaris')" onpointerenter="preloadAnatomy('siliaris')">
+                                    <rect x="15" y="385" width="90" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="100" y1="410" x2="200" y2="325" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="200" cy="325" r="3" fill="#475569"/>
+                                    <text x="90" y="414" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="end">Otot siliaris</text>
+                                </g>
+
+                                <!-- Sklera -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('sklera')" onpointerenter="preloadAnatomy('sklera')">
+                                    <rect x="270" y="0" width="100" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="320" y1="30" x2="320" y2="105" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="320" cy="105" r="3" fill="#475569"/>
+                                    <text x="320" y="24" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Sklera</text>
+                                </g>
+
+                                <!-- Koroid -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('koroid')" onpointerenter="preloadAnatomy('koroid')">
+                                    <rect x="410" y="10" width="100" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="420" y1="30" x2="370" y2="120" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="370" cy="120" r="3" fill="#475569"/>
+                                    <text x="430" y="34" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">Koroid</text>
+                                </g>
+
+                                <!-- Retina - POSISI SANGAT AKURAT TEPAT DI SELAPUT KUNING BELAKANG (432, 200) -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('retina')" onpointerenter="preloadAnatomy('retina')">
+                                    <rect x="520" y="50" width="100" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="530" y1="70" x2="432" y2="200" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="432" cy="200" r="3" fill="#475569"/>
+                                    <text x="540" y="74" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">Retina</text>
+                                </g>
+
+                                <!-- Vitreous Humor -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('vitreous')" onpointerenter="preloadAnatomy('vitreous')">
+                                    <rect x="520" y="110" width="120" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="530" y1="130" x2="280" y2="280" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="280" cy="280" r="3" fill="#475569"/>
+                                    <text x="540" y="134" font-size="14" font-style="italic" font-weight="bold" fill="#0f172a" text-anchor="start">Vitreous humor</text>
+                                </g>
+
+                                <!-- Saraf Optik -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('saraf')" onpointerenter="preloadAnatomy('saraf')">
+                                    <rect x="570" y="190" width="120" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="580" y1="210" x2="490" y2="250" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="490" cy="250" r="3" fill="#475569"/>
+                                    <text x="590" y="214" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">Saraf Optik</text>
+                                </g>
+
+                                <!-- Bintik Buta -->
+                                <g class="cursor-pointer" onpointerdown="showAnatomyInfo('bintikbuta')" onpointerenter="preloadAnatomy('bintikbuta')">
+                                    <rect x="570" y="280" width="120" height="40" fill="transparent" pointer-events="all"/>
+                                    <line x1="580" y1="300" x2="445" y2="255" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="445" cy="255" r="3" fill="#475569"/>
+                                    <text x="590" y="304" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">Bintik Buta</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Sidebar Info Pendukung -->
+                        <div class="lg:col-span-4 flex flex-col gap-4">
+                            <div class="bg-gradient-to-br from-blue-900 to-indigo-800 text-white p-5 rounded-2xl shadow-xl border-b-4 border-blue-500">
+                                <h3 class="font-extrabold text-xl flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-info text-yellow-300"></i> Info Organ
+                                </h3>
+                                <p class="text-xs text-blue-200 mt-1">Klik langsung bagian mata pada gambar untuk penjelasan instan.</p>
+                            </div>
+
+                            <div id="anatomy-card" class="bg-slate-50 border-2 border-slate-200 p-5 rounded-2xl min-h-[180px] flex flex-col justify-between shadow-md transition-all duration-300">
+                                <div>
+                                    <h4 id="anatomy-name" class="font-black text-xl text-blue-900">Pilih Bagian Mata</h4>
+                                    <p id="anatomy-desc" class="text-sm text-slate-600 mt-2 leading-relaxed">Klik pada salah satu bagian mata untuk membaca serta mendengarkan penjelasan fungsi biologisnya.</p>
+                                </div>
+                                <button id="btn-read-anatomy" onpointerdown="speakCurrentAnatomy()" class="mt-4 bg-blue-700 hover:bg-blue-800 text-white text-xs font-black px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-2 shadow self-start hidden">
+                                    <i class="fa-solid fa-volume-high"></i> Dengarkan Suara Guru
+                                </button>
+                            </div>
+
+                            <!-- List Shortcut Tombol Anatomi -->
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onpointerdown="showAnatomyInfo('kornea')" onpointerenter="preloadAnatomy('kornea')" class="bg-white hover:bg-slate-100 border border-slate-300 p-2 rounded-xl text-xs font-black text-slate-700 shadow-sm transition">1. Kornea</button>
+                                <button onpointerdown="showAnatomyInfo('iris')" onpointerenter="preloadAnatomy('iris')" class="bg-white hover:bg-slate-100 border border-slate-300 p-2 rounded-xl text-xs font-black text-slate-700 shadow-sm transition">2. Iris</button>
+                                <button onpointerdown="showAnatomyInfo('pupil')" onpointerenter="preloadAnatomy('pupil')" class="bg-white hover:bg-slate-100 border border-slate-300 p-2 rounded-xl text-xs font-black text-slate-700 shadow-sm transition">3. Pupil</button>
+                                <button onpointerdown="showAnatomyInfo('lensa')" onpointerenter="preloadAnatomy('lensa')" class="bg-white hover:bg-slate-100 border border-slate-300 p-2 rounded-xl text-xs font-black text-slate-700 shadow-sm transition">4. Lensa</button>
+                                <button onpointerdown="showAnatomyInfo('retina')" onpointerenter="preloadAnatomy('retina')" class="bg-white hover:bg-slate-100 border border-slate-300 p-2 rounded-xl text-xs font-black text-slate-700 shadow-sm transition">5. Retina</button>
+                                <button onpointerdown="showAnatomyInfo('saraf')" onpointerenter="preloadAnatomy('saraf')" class="bg-white hover:bg-slate-100 border border-slate-300 p-2 rounded-xl text-xs font-black text-slate-700 shadow-sm transition">6. Saraf Optik</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== TAB 3: SIMULASI DAYA AKOMODASI ====== -->
+            <div id="content-simulasi" class="content-section hidden flex flex-col gap-6">
+                <div class="glass-premium rounded-3xl p-5 md:p-6 border-t-8 border-amber-500 neon-border-amber">
+                    <div class="mb-4">
+                        <span class="bg-amber-500 text-slate-950 text-xs font-black px-3.5 py-1.5 rounded-full tracking-wider uppercase">SIMULASI DAYA AKOMODASI</span>
+                        <h2 class="text-2xl font-black mt-2.5 text-slate-900">Pembiasan Optik & Jarak Benda Adaptif</h2>
+                        <p class="text-sm text-slate-600 font-bold mt-1">Daya akomodasi adalah kemampuan elastisitas lensa mata untuk mengubah kelenturan dan kecembungannya agar berkas cahaya dari objek selalu terfokus tepat pada retina. Geser slider jarak objek di bawah ini untuk melihat pergerakan fisik benda, penebalan lensa, serta perubahan sudut bias cahaya!</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 bg-slate-900 text-white p-6 rounded-2xl shadow-xl items-center">
+                        <!-- Visualisasi SVG Daya Akomodasi Presisi Kurikulum Merdeka -->
+                        <div class="md:col-span-8 flex flex-col items-center justify-center relative min-h-[280px] border border-slate-800 rounded-xl bg-slate-950 p-2 overflow-hidden">
+                            <svg viewBox="0 0 600 250" class="w-full h-auto bg-slate-950 rounded-xl border border-slate-800 shadow-2xl select-none">
+                                <defs>
+                                    <linearGradient id="lensGradSim" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#e0f2fe"/>
+                                        <stop offset="100%" stop-color="#38bdf8"/>
+                                    </linearGradient>
+                                    <linearGradient id="laserGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.8"/>
+                                        <stop offset="70%" stop-color="#3b82f6" stop-opacity="0.9"/>
+                                        <stop offset="100%" stop-color="#6366f1" stop-opacity="1"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Grid sains futuristik di latar belakang -->
+                                <g opacity="0.08">
+                                    <path d="M 0,25 L 600,25 M 0,50 L 600,50 M 0,75 L 600,75 M 0,100 L 600,100 M 0,125 L 600,125 M 0,150 L 600,150 M 0,175 L 600,175 M 0,200 L 600,200 M 0,225 L 600,225" stroke="#94a3b8" stroke-width="1"/>
+                                    <path d="M 50,0 L 50,250 M 100,0 L 100,250 M 150,0 L 150,250 M 200,0 L 200,250 M 250,0 L 250,250 M 300,0 L 300,250 M 350,0 L 350,250 M 400,0 L 400,250 M 450,0 L 450,250 M 500,0 L 500,250 M 550,0 L 550,250" stroke="#94a3b8" stroke-width="1"/>
+                                </g>
+
+                                <!-- Penampang Samping Bola Mata (Kanan) -->
+                                <path d="M 420,60 A 80,80 0 0,1 420,190" fill="none" stroke="#475569" stroke-width="6"/>
+                                <path d="M 420,65 A 75,75 0 0,1 420,185" fill="none" stroke="#eab308" stroke-width="3" stroke-dasharray="4 2" opacity="0.8"/>
+                                <text x="515" y="130" font-size="10" font-weight="black" fill="#eab308" text-anchor="middle" letter-spacing="1">RETINA</text>
+
+                                <!-- Sumbu Utama Optik -->
+                                <line x1="30" y1="125" x2="520" y2="125" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.4"/>
+
+                                <!-- Sinar Laser Pembiasan Cahaya (Divergensi Dinamis) -->
+                                <path id="ray-sim-top" d="M 60,125 L 420,93 L 500,125" fill="none" stroke="url(#laserGrad)" stroke-width="3.5" class="laser-beam"/>
+                                <path id="ray-sim-bottom" d="M 60,125 L 420,157 L 500,125" fill="none" stroke="url(#laserGrad)" stroke-width="3.5" class="laser-beam"/>
+
+                                <!-- Titik Fokus Fokus di Retina -->
+                                <circle cx="500" cy="125" r="5" fill="#ef4444" opacity="0.9">
+                                    <animate attributeName="r" values="3;7;3" dur="1.5s" repeatCount="indefinite" />
+                                </circle>
+
+                                <!-- Otot Siliaris (Dapat berkontraksi) -->
+                                <path id="muscle-top" d="M 405,65 Q 420,65 420,80" fill="none" stroke="#f43f5e" stroke-width="9" stroke-linecap="round"/>
+                                <path id="muscle-bottom" d="M 405,185 Q 420,185 420,170" fill="none" stroke="#f43f5e" stroke-width="9" stroke-linecap="round"/>
+
+                                <!-- Ligamen Penggantung Lensa (Suspensory Ligaments) -->
+                                <line id="ligament-top" x1="420" y1="80" x2="420" y2="93" stroke="#94a3b8" stroke-width="2"/>
+                                <line id="ligament-bottom" x1="420" y1="170" x2="420" y2="157" stroke="#94a3b8" stroke-width="2"/>
+
+                                <!-- Lensa Mata Bikonsentris Elastis -->
+                                <ellipse id="lens-sim" cx="420" cy="125" rx="18" ry="32" fill="url(#lensGradSim)" stroke="#0ea5e9" stroke-width="2.5"/>
+
+                                <!-- Iris Mata (Penghalang) -->
+                                <path d="M 405,80 L 405,95" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
+                                <path d="M 405,170 L 405,155" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
+
+                                <!-- Grup Benda yang Dapat Bergeser (Responsive Translation) -->
+                                <g id="obj-group" transform="translate(60, 0)">
+                                    <circle cx="0" cy="125" r="26" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                    <text id="obj-sim-emoji" x="0" y="134" font-size="28" text-anchor="middle">📱</text>
+                                    <line x1="0" y1="125" x2="0" y2="205" stroke="#3b82f6" stroke-width="1" stroke-dasharray="2 2" opacity="0.6"/>
+                                    <rect x="-30" y="205" width="60" height="18" rx="5" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+                                    <text id="obj-sim-label" x="0" y="217" font-size="9" font-weight="black" fill="#38bdf8" text-anchor="middle">DEKAT</text>
+                                </g>
+                            </svg>
+
+                            <p id="acomm-status-desc" class="text-amber-400 text-xs font-black uppercase tracking-widest mt-4 text-center">Lensa Mata Menebal Maksimal (Mencembung)</p>
+                        </div>
+
+                        <!-- Panel Kontrol Akomodasi Baru -->
+                        <div class="md:col-span-4 flex flex-col gap-4">
+                            <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
+                                <label class="text-sm font-black text-slate-300 block mb-2 flex justify-between">
+                                    <span>Geser Jarak Objek:</span>
+                                    <span id="slider-pct" class="text-amber-400">Jarak Dekat</span>
+                                </label>
+                                <!-- Slider kontinu 10-100 untuk menggeser objek secara mulus -->
+                                <input type="range" id="acomm-slider" min="10" max="100" value="10" oninput="updateAccommodationContinuous(this.value)" onchange="speakAccommodationState(this.value)" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                                <div class="flex justify-between text-[10px] font-black mt-2.5">
+                                    <span class="text-amber-400 uppercase">📱 DEKAT</span>
+                                    <span class="text-slate-400 uppercase">💻 SEDANG</span>
+                                    <span class="text-blue-400 uppercase">🏔️ JAUH</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700 text-xs space-y-2">
+                                <h4 class="font-extrabold text-amber-300 font-kids">Catatan Biologi Guru:</h4>
+                                <p id="acomm-note" class="text-slate-300 leading-relaxed font-semibold">Saat melihat objek yang DEKAT, otot siliaris mata kita akan berkontraksi sehingga ketegangan ligamen berkurang, mengakibatkan lensa mata membulat dan menebal untuk membengkokkan sinar divergen secara tajam ke bintik kuning.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== TAB 4: KUIS PINTAR ====== -->
+            <div id="content-kuis" class="content-section hidden flex flex-col gap-6">
+                <div class="glass-premium rounded-3xl p-5 md:p-6 border-t-8 border-teal-600 neon-border-teal">
+                    <div class="mb-4">
+                        <span class="bg-teal-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full tracking-wider uppercase">EVALUASI MANDIRI</span>
+                        <h2 class="text-2xl font-black mt-2.5 text-slate-900">Kuis Pintar Alat Indera Mata</h2>
+                        <p class="text-sm text-slate-600 font-bold mt-1">Uji pemahamanmu setelah mempelajari materi ini. Suara Guru akan langsung memberikan evaluasi secara instan apakah jawabanmu benar atau salah!</p>
+                    </div>
+
+                    <div id="quiz-container" class="bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-md">
+                        <div class="flex justify-between items-center mb-6">
+                            <span id="quiz-progress" class="text-xs font-black text-teal-700 uppercase bg-teal-50 px-3 py-1.5 rounded-full">Pertanyaan 1 dari 5</span>
+                            <span id="quiz-score-badge" class="text-xs font-black text-yellow-700 uppercase bg-yellow-100 px-3 py-1.5 rounded-full">Skor: 0</span>
+                        </div>
+
+                        <h3 id="quiz-question" class="text-lg md:text-xl font-extrabold text-slate-900 mb-6 leading-snug">Memuat Pertanyaan...</h3>
+
+                        <div class="grid grid-cols-1 gap-3.5" id="quiz-options"></div>
+
+                        <div class="mt-6 flex justify-between items-center border-t border-slate-100 pt-6">
+                            <p id="quiz-feedback" class="text-sm font-black text-slate-600"></p>
+                            <button id="btn-next-quiz" onpointerdown="nextQuestion()" class="bg-gradient-to-r from-teal-700 to-teal-500 hover:from-teal-600 hover:to-teal-400 text-white px-5 py-3 rounded-xl font-black text-sm shadow-md transition transform active:scale-95 hidden">
+                                Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t-4 border-teal-500 text-center mt-12">
+        <p class="font-bold">© 2026 Media Pembelajaran IPA SMP Kelas IX Kurikulum Merdeka.</p>
+        <p class="mt-1">Dibuat khusus untuk keperluan pembelajaran interaktif di sekolah.</p>
+    </footer>
+
+    <!-- ====== LOGIKA JAVASCRIPT & SISTEM AUDIO INSTAN ====== -->
+    <script>
+        
+        // Data Pembelajaran Interaktif (Materi & Penjelasan Guru)
+        const LECTURE_STEPS = [
+            {
+                text: "Langkah pertama, cahaya memantul dari benda di sekitar kita, misalnya lilin yang sedang menyala ini, kemudian melaju menuju ke dalam organ mata kita.",
+                topicIndex: 0,
+                duration: 6000
+            },
+            {
+                text: "Cahaya tersebut menembus lapisan bening paling luar yang bernama kornea. Setelah itu, berkas cahaya melewati celah pupil yang lebarnya diatur otomatis oleh iris.",
+                topicIndex: 1,
+                duration: 8000
+            },
+            {
+                text: "Berikutnya, cahaya melewati lensa mata. Lensa ini akan membiaskan dan memfokuskan cahaya dengan lentur agar jatuh tepat pada bintik kuning di retina.",
+                topicIndex: 2,
+                duration: 8000
+            },
+            {
+                text: "Pada tahap akhir, sel-sel saraf peka cahaya di retina menangkap bayangan lilin yang terbalik ini, lalu mengirimkan impuls sinyal menuju ke otak melalui saraf optik.",
+                topicIndex: 3,
+                duration: 10000
+            }
+        ];
+
+        // Deskripsi Lengkap Anatomi Organ Mata (Disesuaikan khusus untuk pre-loading suara asisten)
+        const ANATOMY_DATA = {
+            'kornea': {
+                name: 'Kornea Mata',
+                desc: 'Bagian bening terluar dari mata. Berfungsi untuk melindungi mata serta membiaskan atau memfokuskan cahaya pertama kali yang masuk ke mata.',
+                voiceText: 'Kornea adalah lapisan bening terluar mata yang berfungsi untuk melindungi bagian dalam mata dan membantu memfokuskan jalannya cahaya masuk.'
+            },
+            'iris': {
+                name: 'Iris (Selaput Pelangi)',
+                desc: 'Bagian mata yang berwarna indah (hitam, cokelat, biru, hijau). Berfungsi mengatur jumlah cahaya yang masuk dengan menyesuaikan ukuran pupil.',
+                voiceText: 'Iris atau selaput pelangi memberikan warna khas pada mata dan bertugas mengatur besar kecilnya lubang pupil.'
+            },
+            'pupil': {
+                name: 'Pupil (Anak Mata)',
+                desc: 'Celah lingkaran hitam di tengah iris. Berfungsi sebagai jalan masuknya cahaya ke dalam bola mata.',
+                voiceText: 'Pupil merupakan lubang tempat masuknya cahaya ke bagian dalam bola mata kita.'
+            },
+            'lensa': {
+                name: 'Lensa Mata',
+                desc: 'Organ bikonveks yang elastis dan jernih. Berfungsi memfokuskan berkas cahaya agar jatuh tepat di bagian retina (daya akomodasi).',
+                voiceText: 'Lensa mata bertugas membiaskan dan memfokuskan berkas cahaya secara tajam agar bayangannya jatuh tepat di selaput retina.'
+            },
+            'retina': {
+                name: 'Retina (Selaput Jala)',
+                desc: 'Lapisan peka cahaya di bagian belakang bola mata. Mengandung sel batang & kerucut untuk mengubah cahaya menjadi sinyal listrik saraf.',
+                voiceText: 'Retina adalah bagian peka cahaya di belakang bola mata yang menangkap bayangan benda lalu mengubahnya menjadi impuls saraf.'
+            },
+            'saraf': {
+                name: 'Saraf Optik',
+                desc: 'Serabut saraf yang menghubungkan retina ke otak besar (korteks visual). Berfungsi meneruskan informasi bayangan ke pusat penglihatan.',
+                voiceText: 'Saraf optik berfungsi mengirimkan impuls sinyal listrik dari retina menuju pusat penglihatan di otak.'
+            },
+            'sklera': {
+                name: 'Sklera (Lapisan Putih)',
+                desc: 'Lapisan pelindung luar yang keras dan berwarna putih. Berfungsi mempertahankan bentuk bulat bola mata dan tempat melekatnya otot penggerak.',
+                voiceText: 'Sklera adalah lapisan terluar mata yang keras dan berwarna putih untuk mempertahankan struktur kokoh bola mata.'
+            },
+            'koroid': {
+                name: 'Koroid (Lapisan Tengah)',
+                desc: 'Lapisan kaya pembuluh darah dan pigmen hitam di antara sklera dan retina. Berfungsi menyuplai nutrisi dan menyerap cahaya berlebih.',
+                voiceText: 'Koroid adalah lapisan tengah yang kaya akan pembuluh darah untuk memberikan suplai nutrisi ke bagian mata lainnya.'
+            },
+            'vitreous': {
+                name: 'Vitreous Humor',
+                desc: 'Cairan bening kental seperti jeli yang mengisi rongga utama belakang lensa. Berfungsi mempertahankan bentuk kokoh bola mata.',
+                voiceText: 'Vitreous humor adalah cairan jeli bening yang memenuhi rongga belakang bola mata guna menjaga kestabilan bentuk mata.'
+            },
+            'aqueous': {
+                name: 'Aqueous Humor',
+                desc: 'Cairan encer jernih di bagian depan mata (antara kornea dan lensa). Berfungsi memberi nutrisi ke kornea dan lensa serta menjaga tekanan mata.',
+                voiceText: 'Aqueous humor adalah cairan encer di area depan mata untuk menutrisi kornea serta lensa.'
+            },
+            'siliaris': {
+                name: 'Otot Siliaris',
+                desc: 'Otot melingkar yang mengontrol kecembungan lensa mata. Saat berkontraksi atau berelaksasi, bentuk lensa akan berubah.',
+                voiceText: 'Otot siliaris berperan mengubah kelenturan dan kecembungan lensa mata kita saat melakukan daya akomodasi.'
+            },
+            'bintikbuta': {
+                name: 'Bintik Buta (Optic Disc)',
+                desc: 'Area tempat keluarnya saraf optik dari bola mata. Tidak memiliki sel fotoreseptor, sehingga tidak dapat mendeteksi cahaya.',
+                voiceText: 'Bintik buta adalah area jalannya serabut saraf optik keluar dari bola mata yang tidak peka terhadap rangsang cahaya.'
+            },
+            'pembuluh': {
+                name: 'Pembuluh Darah Mata',
+                desc: 'Jaringan pembuluh darah kecil yang melapisi koroid dan retina. Berfungsi menyuplai oksigen dan nutrisi untuk sel-sel mata.',
+                voiceText: 'Pembuluh darah mata menyalurkan aliran nutrisi dan oksigen segar agar seluruh sel di mata dapat bekerja dengan baik.'
+            }
+        };
+
+        // Bank Soal Kuis Pintar
+        const QUIZ_QUESTIONS = [
+            {
+                q: "Bagian mata yang berfungsi memberi warna indah pada mata serta mengatur lebar celah cahaya adalah...",
+                options: ["Retina", "Iris", "Kornea", "Lensa"],
+                correct: 1,
+                explanation: "Iris (selaput pelangi) memberi pigmen warna mata sekaligus mengatur diameter pupil."
+            },
+            {
+                q: "Mengapa pupil kita mengecil saat kita berpindah dari ruangan yang gelap ke luar ruangan yang sangat terik?",
+                options: [
+                    "Untuk menangkap cahaya lebih banyak",
+                    "Untuk melindungi sel retina dari paparan cahaya berlebih",
+                    "Agar lensa mata dapat menebal secara maksimal",
+                    "Karena otot siliaris berelaksasi total"
+                ],
+                correct: 1,
+                explanation: "Pupil mengecil di tempat terang untuk melindungi sel-sel sensitif retina dari kerusakan."
+            },
+            {
+                q: "Kemampuan lensa mata untuk menebal atau memipih agar bayangan selalu jatuh tepat di retina disebut daya...",
+                options: ["Akomodasi", "Refraksi", "Resolusi", "Dispersi"],
+                correct: 0,
+                explanation: "Daya akomodasi adalah kemampuan elastis lensa mata untuk menyesuaikan fokusnya."
+            },
+            {
+                q: "Bagian mata yang tidak sensitif terhadap cahaya karena tidak memiliki sel fotoreseptor adalah...",
+                options: ["Bintik Kuning", "Bintik Buta", "Kornea", "Koroid"],
+                correct: 1,
+                explanation: "Bintik buta adalah jalur keluar saraf optik dan tidak memiliki fotoreseptor sehingga tidak peka cahaya."
+            },
+            {
+                q: "Di manakah letak pembentukan bayangan lilin yang dihasilkan oleh pembiasan lensa mata kita?",
+                options: [
+                    "Nyata, tegak, di kornea",
+                    "Nyata, terbalik, di bintik kuning retina",
+                    "Maya, terbalik, di lensa mata",
+                    "Nyata, tegak, di saraf optik"
+                ],
+                correct: 1,
+                explanation: "Lensa mata memproyeksikan bayangan nyata, terbalik, dan diperkecil tepat pada bintik kuning di retina."
+            }
+        ];
+
+        // Konfigurasi Kunci API & Engine Prefetch
+        const apiKey = ""; 
+        let useNativeSpeech = false; 
+
+        let currentAudio = null; 
+        let currentAudioSessionId = 0; 
+        let isMuted = false;
+        let currentStep = 0;
+        let isPlaying = false;
+        let currentAnatomyKey = null;
+        
+        // Memori Penyimpanan Suara Lokal Premium (Instan & Bebas Delay)
+        const ttsCache = {};
+
+        // Urutan Antrean Prefetch
+        const PREFETCH_QUEUE = [
+            { text: "Yuk kita pelajari bagaimana cara berkas cahaya atau sinar optik masuk ke mata hingga sampai ke otak kita!", priority: 'high' },
+            { text: "Selamat datang di laboratorium anatomi! Klik bagian organ mata mana saja untuk mempelajari fungsinya secara detail.", priority: 'high' },
+            { text: "Coba lakukan simulasi ini. Geser tombol kontrol jarak objek di samping untuk melihat elastisitas lensa mata.", priority: 'high' },
+            { text: "Mari kuis sekarang! Jawab lima soal interaktif ini untuk mengetes seberapa jauh pemahamanmu.", priority: 'high' }
+        ];
+
+        // Daftarkan seluruh deskripsi anatomi ke dalam antrean prefetch sekunder
+        Object.keys(ANATOMY_DATA).forEach(key => {
+            PREFETCH_QUEUE.push({ text: ANATOMY_DATA[key].voiceText, priority: 'normal' });
+        });
+
+        // Pemanasan Mesin Suara di Awal
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.speechSynthesis) {
+                const warmup = new SpeechSynthesisUtterance("");
+                window.speechSynthesis.speak(warmup);
+            }
+        });
+
+        // Fungsi pembantu konversi Base64 ke ArrayBuffer
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Fungsi pembantu pembuatan format file WAV dari PCM16 mentah
+        function pcmToWav(pcm16, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+            const view = new DataView(buffer);
+
+            function writeString(view, offset, string) {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            }
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcm16.length * 2, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); 
+            view.setUint16(22, 1, true); 
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true); 
+            view.setUint16(32, 2, true); 
+            view.setUint16(34, 16, true); 
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcm16.length * 2, true);
+
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(44 + i * 2, pcm16[i], true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        // ====== FALLBACK SPEECH SYNTHESIS PREMIUM (Hanya jika offline total) ======
+        function fallbackSpeechSynthesis(text, onEndCallback, targetSessionId) {
+            if (!window.speechSynthesis) {
+                if (onEndCallback) onEndCallback();
+                return;
+            }
+            
+            window.speechSynthesis.cancel(); 
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            const voices = window.speechSynthesis.getVoices();
+            const premiumVoices = [
+                'Microsoft Gadis Online',
+                'Microsoft Ardi Online',
+                'Google Bahasa Indonesia',
+                'id-ID',
+                'Damayanti'
+            ];
+            
+            let chosenVoice = null;
+            for (let pref of premiumVoices) {
+                chosenVoice = voices.find(v => v.name.includes(pref) || v.lang.includes(pref));
+                if (chosenVoice) break;
+            }
+            
+            if (!chosenVoice) {
+                chosenVoice = voices.find(v => v.lang.startsWith('id') || v.lang.includes('ID'));
+            }
+            
+            if (chosenVoice) {
+                utterance.voice = chosenVoice;
+            }
+            
+            utterance.rate = 0.95; 
+            utterance.pitch = 1.0;
+            
+            utterance.onstart = () => {
+                if (targetSessionId !== currentAudioSessionId) {
+                    window.speechSynthesis.cancel();
+                    return;
+                }
+                setSpeakingState(true);
+            };
+            
+            utterance.onend = () => {
+                setSpeakingState(false);
+                if (onEndCallback && targetSessionId === currentAudioSessionId) onEndCallback();
+            };
+            
+            utterance.onerror = (e) => {
+                setSpeakingState(false);
+                if (onEndCallback) onEndCallback();
+            };
+            
+            window.currentUtterance = utterance; 
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Mengatur status gelombang suara & animasi visualizer
+        function setSpeakingState(isSpeaking) {
+            const wave = document.getElementById('voice-wave-container');
+            if (wave) {
+                if (isSpeaking) {
+                    wave.classList.remove('hidden');
+                    wave.classList.add('flex');
+                } else {
+                    wave.classList.remove('flex');
+                    wave.classList.add('hidden');
+                }
+            }
+        }
+
+        async function fetchTTS(text, signal = null) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{
+                    parts: [{ text: `Katakan teks berikut dengan nada guru sekolah Indonesia asli yang ramah, jelas, berintonasi alami, dan bersemangat: "${text}"` }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Sulafat" } 
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                signal: signal
+            });
+
+            const result = await response.json();
+            const part = result?.candidates?.[0]?.content?.parts?.[0];
+            const audioData = part?.inlineData?.data;
+            const mimeType = part?.inlineData?.mimeType;
+
+            if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : 24000;
+                
+                const pcmData = base64ToArrayBuffer(audioData);
+                const pcm16 = new Int16Array(pcmData);
+                const wavBlob = pcmToWav(pcm16, sampleRate);
+                return URL.createObjectURL(wavBlob);
+            }
+            return null;
+        }
+
+        // ====== FUNGSI UTAMA PUTAR SUARA GURU ======
+        async function speakGuru(text, onEndCallback = null) {
+            const sessionId = ++currentAudioSessionId; 
+
+            // Matikan suara lama secara total seketika
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0; 
+                currentAudio = null;
+            }
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+            setSpeakingState(false);
+            stopAnatomyCardPulse();
+
+            if (isMuted) {
+                if (onEndCallback) onEndCallback();
+                return;
+            }
+
+            // JALUR PINTAS INSTAN (Jika suara sudah berada di cache lokal hasil pre-fetch, langsung putar 0 milidetik!)
+            if (ttsCache[text]) {
+                playCachedAudio(ttsCache[text], onEndCallback, sessionId);
+                return;
+            }
+
+            // Jika belum ada di cache, kita tampilkan loading pulse mewah dan lakukan pengunduhan instan
+            startAnatomyCardPulse();
+            updateStatusBadge("Menyiapkan Suara...");
+
+            try {
+                const audioUrl = await fetchTTS(text);
+                if (sessionId !== currentAudioSessionId) return;
+
+                if (audioUrl) {
+                    ttsCache[text] = audioUrl;
+                    updateStatusBadge("Asisten Guru Siap Instan!");
+                    stopAnatomyCardPulse();
+                    playCachedAudio(audioUrl, onEndCallback, sessionId);
+                } else {
+                    throw new Error("Gagal memuat.");
+                }
+            } catch (error) {
+                // Cadangan lokal jika server sibuk/offline (Mempertahankan fungsionalitas)
+                stopAnatomyCardPulse();
+                updateStatusBadge("Asisten Guru Siap Instan!");
+                if (sessionId === currentAudioSessionId) {
+                    fallbackSpeechSynthesis(text, onEndCallback, sessionId);
+                }
+            }
+        }
+
+        function playCachedAudio(audioUrl, onEndCallback, sessionId) {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+            currentAudio = new Audio(audioUrl);
+            currentAudio.onplay = () => {
+                if (sessionId !== currentAudioSessionId) {
+                    currentAudio.pause();
+                    return;
+                }
+                setSpeakingState(true);
+            };
+            currentAudio.onended = () => {
+                setSpeakingState(false);
+                if (onEndCallback && sessionId === currentAudioSessionId) onEndCallback();
+            };
+            currentAudio.onerror = (e) => {
+                setSpeakingState(false);
+                if (onEndCallback) onEndCallback();
+            };
+            
+            currentAudio.play().catch(err => {
+                setSpeakingState(false);
+                if (onEndCallback) onEndCallback();
+            });
+        }
+
+        function startAnatomyCardPulse() {
+            const card = document.getElementById('anatomy-card');
+            if (card) card.classList.add('pulse-loading-active');
+        }
+
+        function stopAnatomyCardPulse() {
+            const card = document.getElementById('anatomy-card');
+            if (card) card.classList.remove('pulse-loading-active');
+        }
+
+        function updateStatusBadge(message) {
+            const badge = document.getElementById('speech-api-badge');
+            const textEl = document.getElementById('speech-mode-text');
+            
+            if (badge) {
+                if (message.includes("Siap") || message.includes("Instan")) {
+                    badge.className = "w-2.5 h-2.5 rounded-full bg-green-500";
+                } else {
+                    badge.className = "w-2.5 h-2.5 rounded-full bg-blue-500 animate-ping";
+                }
+            }
+            if (textEl) textEl.textContent = message;
+        }
+
+        function toggleGlobalMute() {
+            isMuted = !isMuted;
+            updateMuteUI();
+            if (isMuted) {
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio = null;
+                }
+                if (window.speechSynthesis) {
+                    window.speechSynthesis.cancel();
+                }
+                setSpeakingState(false);
+            } else {
+                speakGuru("Suara Guru diaktifkan kembali.");
+            }
+        }
+
+        function updateMuteUI() {
+            const icon = document.getElementById('global-mute-icon');
+            const text = document.getElementById('global-mute-text');
+            if (isMuted) {
+                icon.className = "fa-solid fa-volume-xmark text-xl text-red-600";
+                text.textContent = "Suara Guru: OFF";
+            } else {
+                icon.className = "fa-solid fa-volume-high text-xl text-blue-900";
+                text.textContent = "Suara Guru: ON";
+            }
+        }
+
+        function startInteractiveLecture() {
+            const overlay = document.getElementById('play-overlay');
+            if (overlay) overlay.style.display = 'none';
+            
+            isMuted = false;
+            updateMuteUI();
+            
+            currentStep = 0;
+            isPlaying = true;
+            const playIcon = document.getElementById('play-pause-icon');
+            const playText = document.getElementById('play-pause-text');
+            if (playIcon) playIcon.className = "fa-solid fa-pause text-lg";
+            if (playText) playText.textContent = "Hentikan Pemaparan";
+            playLectureSequence();
+        }
+
+        function switchTab(tabName) {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+            setSpeakingState(false);
+            isPlaying = false;
+            
+            const playIcon = document.getElementById('play-pause-icon');
+            const playText = document.getElementById('play-pause-text');
+            if (playIcon) playIcon.className = "fa-solid fa-play text-lg";
+            if (playText) playText.textContent = "Putar Pembelajaran";
+
+            // Sembunyikan semua tab
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
+            
+            // Tampilkan tab aktif
+            const targetSec = document.getElementById(`content-${tabName}`);
+            if (targetSec) targetSec.classList.remove('hidden');
+
+            // Set ulang warna tombol navigasi samping
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.className = "tab-button bg-white hover:bg-emerald-50 text-slate-700 border-2 border-slate-200 flex-1 lg:flex-initial text-left px-5 py-4 rounded-2xl font-black flex items-center justify-center lg:justify-start gap-3.5 transition-all duration-300 whitespace-nowrap";
+            });
+
+            // Aktifkan tombol yang terpilih
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-button tab-btn-active flex-1 lg:flex-initial text-left px-5 py-4 rounded-2xl font-black flex items-center justify-center lg:justify-start gap-3.5 transition-all duration-300 whitespace-nowrap border-2 border-blue-100";
+            }
+
+            // Suara pembuka yang berbunyi seketika tanpa menunggu internet
+            if (tabName === 'materi') {
+                speakGuru("Yuk kita pelajari bagaimana cara berkas cahaya atau sinar optik masuk ke mata hingga sampai ke otak kita!");
+            } else if (tabName === 'anatomi') {
+                const anatomyTexts = Object.keys(ANATOMY_DATA).map(key => ANATOMY_DATA[key].voiceText);
+                prioritizePrefetchCategory(anatomyTexts);
+                speakGuru("Selamat datang di laboratorium anatomi! Klik bagian organ mata mana saja untuk mempelajari fungsinya secara detail.");
+            } else if (tabName === 'simulasi') {
+                speakGuru("Coba lakukan simulasi ini. Geser tombol kontrol jarak objek di samping untuk melihat elastisitas lensa mata.");
+                updateAccommodationContinuous(10);
+            } else if (tabName === 'kuis') {
+                initQuiz();
+            }
+        }
+
+        function updateVisualizer(stepIndex) {
+            const subtitle = document.getElementById('narration-text');
+            const shadow = document.getElementById('v-shadow');
+            const rayTop = document.getElementById('ray-top');
+            const rayBottom = document.getElementById('ray-bottom');
+            const rayMid = document.getElementById('ray-mid');
+
+            const data = LECTURE_STEPS[stepIndex];
+            if (subtitle) subtitle.textContent = data.text;
+
+            document.querySelectorAll('.topic-indicator').forEach((btn, idx) => {
+                if (idx === data.topicIndex) {
+                    btn.className = "topic-indicator bg-blue-700 text-white px-3 py-1.5 rounded-xl text-xs font-black transition";
+                } else {
+                    btn.className = "topic-indicator bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl text-xs font-black transition";
+                }
+            });
+
+            if (stepIndex === 0) {
+                // Sinar merambat lurus dan berhenti tepat di kornea/pupil luar (X = 432)
+                if (shadow) shadow.setAttribute('opacity', '0');
+                if (rayTop) rayTop.setAttribute('d', "M 80,85 L 432,105");
+                if (rayBottom) rayBottom.setAttribute('d', "M 80,170 L 432,145");
+                if (rayMid) rayMid.setAttribute('d', "M 80,125 L 432,125");
+                document.getElementById('photon-top').querySelector('animateMotion').setAttribute('path', "M 80,85 L 432,105");
+                document.getElementById('photon-bottom').querySelector('animateMotion').setAttribute('path', "M 80,170 L 432,145");
+                document.getElementById('photon-mid').querySelector('animateMotion').setAttribute('path', "M 80,125 L 432,125");
+            } else if (stepIndex === 1) {
+                // Sinar menembus kornea & pupil hingga menyentuh lensa (X = 452)
+                if (shadow) shadow.setAttribute('opacity', '0');
+                if (rayTop) rayTop.setAttribute('d', "M 80,85 L 432,105 L 452,112");
+                if (rayBottom) rayBottom.setAttribute('d', "M 80,170 L 432,145 L 452,138");
+                if (rayMid) rayMid.setAttribute('d', "M 80,125 L 452,125");
+                document.getElementById('photon-top').querySelector('animateMotion').setAttribute('path', "M 80,85 L 432,105 L 452,112");
+                document.getElementById('photon-bottom').querySelector('animateMotion').setAttribute('path', "M 80,170 L 432,145 L 452,138");
+                document.getElementById('photon-mid').querySelector('animateMotion').setAttribute('path', "M 80,125 L 452,125");
+            } else if (stepIndex === 2) {
+                // Lensa mulai memfokuskan cahaya hingga menyentuh tipis bagian retina belakang (X = 525)
+                if (shadow) shadow.setAttribute('opacity', '0.3');
+                if (rayTop) rayTop.setAttribute('d', "M 80,85 L 452,105 L 525,145");
+                if (rayBottom) rayBottom.setAttribute('d', "M 80,170 L 452,145 L 525,105");
+                if (rayMid) rayMid.setAttribute('d', "M 80,125 L 452,125 L 525,125");
+                document.getElementById('photon-top').querySelector('animateMotion').setAttribute('path', "M 80,85 L 452,105 L 525,145");
+                document.getElementById('photon-bottom').querySelector('animateMotion').setAttribute('path', "M 80,170 L 452,145 L 525,105");
+                document.getElementById('photon-mid').querySelector('animateMotion').setAttribute('path', "M 80,125 L 452,125 L 525,125");
+            } else if (stepIndex === 3) {
+                // Sinar mendarat sempurna, bayangan lilin terbalik di retina menyala 100%
+                if (shadow) shadow.setAttribute('opacity', '1');
+                if (rayTop) rayTop.setAttribute('d', "M 80,85 L 452,105 L 525,145");
+                if (rayBottom) rayBottom.setAttribute('d', "M 80,170 L 452,145 L 525,105");
+                if (rayMid) rayMid.setAttribute('d', "M 80,125 L 452,125 L 525,125");
+                document.getElementById('photon-top').querySelector('animateMotion').setAttribute('path', "M 80,85 L 452,105 L 525,145");
+                document.getElementById('photon-bottom').querySelector('animateMotion').setAttribute('path', "M 80,170 L 452,145 L 525,105");
+                document.getElementById('photon-mid').querySelector('animateMotion').setAttribute('path', "M 80,125 L 452,125 L 525,125");
+            }
+        }
+
+        function playLectureSequence() {
+            if (currentStep >= LECTURE_STEPS.length) {
+                currentStep = 0;
+            }
+
+            updateVisualizer(currentStep);
+            
+            speakGuru(LECTURE_STEPS[currentStep].text, () => {
+                if (isPlaying) {
+                    currentStep++;
+                    if (currentStep < LECTURE_STEPS.length) {
+                        setTimeout(playLectureSequence, 1200);
+                    } else {
+                        isPlaying = false;
+                        const playIcon = document.getElementById('play-pause-icon');
+                        const playText = document.getElementById('play-pause-text');
+                        if (playIcon) playIcon.className = "fa-solid fa-play text-lg";
+                        if (playText) playText.textContent = "Putar Pembelajaran";
+                        speakGuru("Luar biasa, materi pelajaran tentang sinar optik mata kita telah selesai dipelajari!");
+                    }
+                }
+            });
+        }
+
+        function toggleLecture() {
+            const playIcon = document.getElementById('play-pause-icon');
+            const playText = document.getElementById('play-pause-text');
+
+            if (isPlaying) {
+                isPlaying = false;
+                if (currentAudio) currentAudio.pause();
+                setSpeakingState(false);
+                if (playIcon) playIcon.className = "fa-solid fa-play text-lg";
+                if (playText) playText.textContent = "Putar Pembelajaran";
+            } else {
+                isPlaying = true;
+                if (playIcon) playIcon.className = "fa-solid fa-pause text-lg";
+                if (playText) playText.textContent = "Hentikan Pemaparan";
+                playLectureSequence();
+            }
+        }
+
+        function resetLecture() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            setSpeakingState(false);
+            isPlaying = false;
+            currentStep = 0;
+            const playIcon = document.getElementById('play-pause-icon');
+            const playText = document.getElementById('play-pause-text');
+            if (playIcon) playIcon.className = "fa-solid fa-play text-lg";
+            if (playText) playText.textContent = "Putar Pembelajaran";
+            updateVisualizer(0);
+            speakGuru("Mari kita simak kembali penjelasan ini dari awal.");
+        }
+
+        function jumpToTopic(index) {
+            isPlaying = false;
+            const playIcon = document.getElementById('play-pause-icon');
+            const playText = document.getElementById('play-pause-text');
+            if (playIcon) playIcon.className = "fa-solid fa-play text-lg";
+            if (playText) playText.textContent = "Putar Pembelajaran";
+            currentStep = index;
+            updateVisualizer(index);
+            speakGuru(LECTURE_STEPS[index].text);
+        }
+
+        // Tampilkan Detail Anatomi (Bebas Jeda)
+        function showAnatomyInfo(key) {
+            currentAnatomyKey = key;
+            const data = ANATOMY_DATA[key];
+            if (!data) return;
+
+            document.querySelectorAll('.anatomy-highlight').forEach(el => {
+                el.classList.remove('active-organ-path');
+            });
+
+            const activePath = document.getElementById(`svg-${key}`);
+            if (activePath) {
+                activePath.classList.add('active-organ-path');
+            }
+
+            const nameEl = document.getElementById('anatomy-name');
+            const descEl = document.getElementById('anatomy-desc');
+            if (nameEl) nameEl.textContent = data.name;
+            if (descEl) descEl.textContent = data.desc;
+            
+            const btnVoice = document.getElementById('btn-read-anatomy');
+            if (btnVoice) btnVoice.classList.remove('hidden');
+
+            speakGuru(data.voiceText);
+        }
+
+        function speakCurrentAnatomy() {
+            if (currentAnatomyKey && ANATOMY_DATA[currentAnatomyKey]) {
+                speakGuru(ANATOMY_DATA[currentAnatomyKey].voiceText);
+            }
+        }
+
+        function updateAccommodationContinuous(val) {
+            const rawVal = parseFloat(val);
+            const t = (rawVal - 10) / 90; // Konversi slider (10 s.d 100) menjadi skala normal (0.0 s.d 1.0)
+
+            // 1. Geser Posisi Objek Secara Fisik (Maksimal pergerakan dari x = 60 hingga x = 330)
+            const objX = 60 + (t * 270);
+            const objGroup = document.getElementById('obj-group');
+            if (objGroup) {
+                objGroup.setAttribute('transform', `translate(${objX}, 0)`);
+            }
+
+            // 2. Ubah Ikon Benda & Label Teks Berdasarkan Skala Jarak
+            const objEmoji = document.getElementById('obj-sim-emoji');
+            const objLabel = document.getElementById('obj-sim-label');
+            const sliderPct = document.getElementById('slider-pct');
+            const noteText = document.getElementById('acomm-note');
+            const statusText = document.getElementById('acomm-status-desc');
+
+            let distanceCategory = "Dekat";
+            if (t < 0.35) {
+                distanceCategory = "Dekat";
+                if (objEmoji) objEmoji.textContent = "📱";
+                if (objLabel) objLabel.textContent = "DEKAT";
+                if (sliderPct) {
+                    sliderPct.textContent = "Jarak Dekat";
+                    sliderPct.className = "text-amber-400 font-black";
+                }
+                if (statusText) {
+                    statusText.textContent = "Lensa Mata Menebal Maksimal (Mencembung)";
+                    statusText.className = "text-amber-400 text-xs font-black uppercase tracking-widest mt-4 text-center";
+                }
+                if (noteText) noteText.textContent = "Saat melihat objek yang DEKAT, otot siliaris mata kita akan berkontraksi sehingga ketegangan ligamen berkurang, mengakibatkan lensa mata membulat dan menebal untuk membengkokkan sinar divergen secara tajam ke bintik kuning.";
+            } else if (t >= 0.35 && t < 0.70) {
+                distanceCategory = "Sedang";
+                if (objEmoji) objEmoji.textContent = "💻";
+                if (objLabel) objLabel.textContent = "SEDANG";
+                if (sliderPct) {
+                    sliderPct.textContent = "Jarak Sedang";
+                    sliderPct.className = "text-slate-400 font-black";
+                }
+                if (statusText) {
+                    statusText.textContent = "Lensa Mata Menyesuaikan Kelenturan";
+                    statusText.className = "text-slate-400 text-xs font-black uppercase tracking-widest mt-4 text-center";
+                }
+                if (noteText) noteText.textContent = "Saat melihat objek berjarak SEDANG, otot siliaris berada dalam kondisi ketegangan parsial atau sedang, menjaga tingkat kecembungan lensa berada pada titik aman proporsional agar gambar tepat fokus.";
+            } else {
+                distanceCategory = "Jauh";
+                if (objEmoji) objEmoji.textContent = "🏔️";
+                if (objLabel) objLabel.textContent = "JAUH";
+                if (sliderPct) {
+                    sliderPct.textContent = "Jarak Jauh";
+                    sliderPct.className = "text-sky-400 font-black";
+                }
+                if (statusText) {
+                    statusText.textContent = "Lensa Mata Memipih Maksimal (Mendatar)";
+                    statusText.className = "text-sky-400 text-xs font-black uppercase tracking-widest mt-4 text-center";
+                }
+                if (noteText) noteText.textContent = "Saat melihat objek JAUH, otot siliaris berelaksasi (mengendur), menarik ligamen penggantung dengan kencang sehingga lensa ditarik menjadi tipis dan memipih untuk mereduksi daya bias berkas cahaya sejajar.";
+            }
+
+            // 3. Ubah Ketebalan Lensa Secara Dinamis (rx tebal = 18px, memipih = 7px)
+            const rx = 18 - (t * 11);
+            const ry = 32 + (t * 4); // Rentang vertikal sedikit merenggang seiring tarikan ligamen
+            const lensSim = document.getElementById('lens-sim');
+            if (lensSim) {
+                lensSim.setAttribute('rx', rx);
+                lensSim.setAttribute('ry', ry);
+            }
+
+            // 4. Hubungkan Dinamika Gerak Ligamen Penggantung Lensa
+            const ligTop = document.getElementById('ligament-top');
+            const ligBottom = document.getElementById('ligament-bottom');
+            if (ligTop) ligTop.setAttribute('y2', 125 - ry);
+            if (ligBottom) ligBottom.setAttribute('y2', 125 + ry);
+
+            // 5. Pembiasan Sinar Optik yang Terhubung Akurat ke Ujung Lensa (y_atas = 125-ry, y_bawah = 125+ry)
+            const rayTop = document.getElementById('ray-sim-top');
+            const rayBottom = document.getElementById('ray-sim-bottom');
+            if (rayTop) {
+                rayTop.setAttribute('d', `M ${objX},125 L 420,${125 - ry} L 500,125`);
+            }
+            if (rayBottom) {
+                rayBottom.setAttribute('d', `M ${objX},125 L 420,${125 + ry} L 500,125`);
+            }
+        }
+
+        // Menghindari Spam Panggilan Server Saat Slider Digeser Cepat (Suara Baru Dipicu Saat Lepas Slider)
+        function speakAccommodationState(val) {
+            const rawVal = parseFloat(val);
+            const t = (rawVal - 10) / 90;
+
+            if (t < 0.35) {
+                speakGuru("Saat melihat objek dekat seperti handphone, otot siliaris berkontraksi sehingga lensa mata menebal maksimal agar bayangan benda tetap fokus jatuh tepat di bintik kuning.");
+            } else if (t >= 0.35 && t < 0.70) {
+                speakGuru("Saat melihat objek pada jarak sedang seperti laptop, lensa mata menyesuaikan kecembungannya secara proporsional agar cahaya terfokus pas pada retina.");
+            } else {
+                speakGuru("Saat melihat objek yang sangat jauh seperti gunung, otot siliaris berelaksasi sehingga lensa mata memipih maksimal agar berkas sinar dari jauh terfokus tepat pada selaput jala.");
+            }
+        }
+
+        let currentQuizIndex = 0;
+        let userScore = 0;
+        let isAnswered = false;
+
+        function initQuiz() {
+            currentQuizIndex = 0;
+            userScore = 0;
+            isAnswered = false;
+            const badge = document.getElementById('quiz-score-badge');
+            if (badge) badge.textContent = `Skor: ${userScore}`;
+            showQuestion();
+            speakGuru("Mari kuis sekarang! Jawab lima soal interaktif ini untuk mengetes seberapa jauh pemahamanmu.");
+        }
+
+        function showQuestion() {
+            isAnswered = false;
+            const nextBtn = document.getElementById('btn-next-quiz');
+            const fbText = document.getElementById('quiz-feedback');
+            if (nextBtn) nextBtn.classList.add('hidden');
+            if (fbText) fbText.textContent = "";
+
+            const questionData = QUIZ_QUESTIONS[currentQuizIndex];
+            const progText = document.getElementById('quiz-progress');
+            const qText = document.getElementById('quiz-question');
+            if (progText) progText.textContent = `Pertanyaan ${currentQuizIndex + 1} dari ${QUIZ_QUESTIONS.length}`;
+            if (qText) qText.textContent = questionData.q;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            if (optionsContainer) {
+                optionsContainer.innerHTML = "";
+                questionData.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:bg-teal-50 hover:border-teal-400 transition font-bold text-slate-700 flex justify-between items-center gap-2 shadow-sm text-sm";
+                    btn.innerHTML = `<span>${opt}</span><i class="fa-regular fa-circle text-slate-300 text-lg"></i>`;
+                    btn.onpointerdown = () => selectOption(idx, btn);
+                    optionsContainer.appendChild(btn);
+                });
+            }
+        }
+
+        function selectOption(selectedIndex, btnElement) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const questionData = QUIZ_QUESTIONS[currentQuizIndex];
+            const feedbackText = document.getElementById('quiz-feedback');
+            const optionsList = document.getElementById('quiz-options').children;
+
+            for (let i = 0; i < optionsList.length; i++) {
+                optionsList[i].disabled = true;
+                if (i === questionData.correct) {
+                    optionsList[i].className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold flex justify-between items-center gap-2 shadow-sm text-sm";
+                    optionsList[i].innerHTML += `<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>`;
+                } else if (i === selectedIndex) {
+                    optionsList[i].className = "w-full text-left p-4 rounded-xl border-2 border-red-500 bg-red-50 text-red-900 font-extrabold flex justify-between items-center gap-2 shadow-sm text-sm";
+                    optionsList[i].innerHTML += `<i class="fa-solid fa-circle-xmark text-red-600 text-lg"></i>`;
+                }
+            }
+
+            if (selectedIndex === questionData.correct) {
+                userScore += 20;
+                const scoreBadge = document.getElementById('quiz-score-badge');
+                if (scoreBadge) scoreBadge.textContent = `Skor: ${userScore}`;
+                if (feedbackText) {
+                    feedbackText.className = "text-sm font-black text-emerald-700";
+                    feedbackText.innerHTML = `<i class="fa-solid fa-thumbs-up"></i> Jawabanmu Tepat Sekali!`;
+                }
+                speakGuru("Hebat! Jawaban kamu benar sekali.");
+            } else {
+                if (feedbackText) {
+                    feedbackText.className = "text-sm font-black text-red-700";
+                    feedbackText.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Kurang Tepat. Pilihan berlingkar hijau adalah jawaban yang benar.`;
+                }
+                speakGuru("Sayang sekali jawabannya belum tepat. Tetap semangat ya, pelajari pembahasannya di bawah.");
+            }
+
+            const nextBtn = document.getElementById('btn-next-quiz');
+            if (nextBtn) nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuizIndex++;
+            if (currentQuizIndex < QUIZ_QUESTIONS.length) {
+                showQuestion();
+            } else {
+                const progText = document.getElementById('quiz-progress');
+                const qText = document.getElementById('quiz-question');
+                if (progText) progText.textContent = "Kuis Selesai!";
+                if (qText) {
+                    qText.innerHTML = `
+                        <div class="text-center py-6">
+                            <i class="fa-solid fa-trophy text-5xl text-yellow-500 mb-4 animate-bounce"></i>
+                            <h4 class="text-2xl font-black text-slate-800 font-kids">Selamat! Kamu Telah Menyelesaikan Kuis</h4>
+                            <p class="text-slate-600 font-bold mt-2 text-base">Skor Akhir Kamu Adalah: <span class="text-teal-700 font-black text-2xl">${userScore}</span></p>
+                            <button onpointerdown="initQuiz()" class="mt-6 bg-indigo-700 hover:bg-indigo-800 text-white font-black px-6 py-3 rounded-2xl shadow-lg transition transform active:scale-95 text-sm">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Kuis
+                            </button>
+                        </div>
+                    `;
+                }
+                const optContainer = document.getElementById('quiz-options');
+                if (optContainer) optContainer.innerHTML = "";
+                const nextBtn = document.getElementById('btn-next-quiz');
+                if (nextBtn) nextBtn.classList.add('hidden');
+                const fbText = document.getElementById('quiz-feedback');
+                if (fbText) fbText.textContent = "";
+                
+                speakGuru(`Luar biasa! Kamu telah menyelesaikan seluruh latihan kuis hari ini dengan skor akhir ${userScore}.`);
+            }
+        }
+
+        let prefetchIndex = 0;
+        let isProcessingPrefetch = false;
+
+        async function processPrefetchQueue() {
+            if (useNativeSpeech || prefetchIndex >= PREFETCH_QUEUE.length) {
+                updateStatusBadge("Asisten Guru Siap Instan!");
+                isProcessingPrefetch = false;
+                return;
+            }
+
+            isProcessingPrefetch = true;
+            const currentItem = PREFETCH_QUEUE[prefetchIndex];
+
+            if (ttsCache[currentItem.text]) {
+                prefetchIndex++;
+                processPrefetchQueue();
+                return;
+            }
+
+            updateStatusBadge(`Menyiapkan suara... (${prefetchIndex + 1}/${PREFETCH_QUEUE.length})`);
+
+            try {
+                const audioUrl = await fetchTTS(currentItem.text);
+                if (audioUrl) {
+                    ttsCache[currentItem.text] = audioUrl;
+                }
+                prefetchIndex++;
+                setTimeout(processPrefetchQueue, 4000); 
+            } catch (err) {
+                prefetchIndex++;
+                setTimeout(processPrefetchQueue, 5000);
+            }
+        }
+
+        // Penyusunan ulang antrean prioritas dinamis saat pengguna memasuki Tab Anatomi
+        function prioritizePrefetchCategory(textsToPrioritize) {
+            if (useNativeSpeech) return;
+            const unCachedTexts = textsToPrioritize.filter(text => !ttsCache[text]);
+            if (unCachedTexts.length === 0) return;
+
+            const remainingQueue = PREFETCH_QUEUE.slice(prefetchIndex + 1);
+            const cleanedRemaining = remainingQueue.filter(item => !unCachedTexts.includes(item.text));
+            const prioritizedItems = unCachedTexts.map(text => ({ text: text, priority: 'high' }));
+
+            PREFETCH_QUEUE.splice(prefetchIndex + 1, PREFETCH_QUEUE.length - (prefetchIndex + 1), ...prioritizedItems, ...cleanedRemaining);
+
+            if (!isProcessingPrefetch) {
+                processPrefetchQueue();
+            }
+        }
+
+        // Pemuatan instan ketika jari mendekati organ (Hover Acceleration)
+        async function preloadAnatomy(key) {
+            if (useNativeSpeech) return;
+            const data = ANATOMY_DATA[key];
+            if (data && !ttsCache[data.voiceText]) {
+                const existingIndex = PREFETCH_QUEUE.findIndex((item, idx) => idx > prefetchIndex && item.text === data.voiceText);
+                if (existingIndex > -1) {
+                    PREFETCH_QUEUE.splice(existingIndex, 1);
+                }
+                
+                PREFETCH_QUEUE.splice(prefetchIndex + 1, 0, { text: data.voiceText, priority: 'high' });
+                
+                if (!isProcessingPrefetch) {
+                    processPrefetchQueue();
+                }
+            }
+        }
+
+        window.onload = function() {
+            setTimeout(processPrefetchQueue, 1000);
+            
+            if (window.speechSynthesis) {
+                window.speechSynthesis.getVoices();
+                if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+                }
+            }
+        };
+    </script>
+</body>
+</html>
